@@ -24,6 +24,30 @@
           "value": "该问题考察仅凭 Gram 矩阵的条件，能否保证存在有限维记忆实现，并使记忆边缘态与输入无关。"
         }
       },
+      "review": {
+        "boundary_cases": "The first covered system dimension is three. Block equality allows repeated input indices, and the off-diagonal condition treats each ordered pair of distinct output indices independently. Memory dimension one is allowed.",
+        "correspondence": {
+          "conclusion": "There exist three positive finite memory dimensions, an initial density matrix, and two channels. The encoded memory marginal agrees for every pair of input states, and the same circuit realizes the Choi action for every system channel.",
+          "correspondence": "The target ranges over finite system indices in output-first order. Its local definitions implement the two partial traces, tensoring with the memory identity, and the normalized Choi map used in the paper.",
+          "definitions": "Section Two fixes the normalized Choi matrix. Sections Three and Four specify the memory circuit and Gram action. Definition Two describes an input-independent memory marginal after encoding.",
+          "hypotheses": "Start with a positive semidefinite complex Gram matrix with unit diagonal and coincident diagonal blocks. Require separability of its trace-one normalization and equality within the diagonal of each off-diagonal block.",
+          "reviewer": "site-review-0YUb57cVGbFFDbsvNgXA1GqQOTmcRj8W0Jf25vtpggQ",
+          "scope": "The two-dimensional result motivates the lower bound of three. The adjacent question on classical simulation starts with a passive realization and asks for a classical Gram decomposition.",
+          "source_statement": "The first paragraph after Proposition One in Section Five, subsection C, page seven asks whether separability combined with fixed entries implies a passive memory in higher dimensions."
+        },
+        "dependencies": "The target imports Mathlib. Its matrix predicates and operations give finite-dimensional versions of the source definitions. Proposition One is a qubit result and supplies the context for the higher-dimensional question.",
+        "domains": "The system and all three memory spaces have finite positive dimensions. Operators are complex matrices, density matrices are normalized, and the coefficients in the finite separable expansion are real.",
+        "evidence": {
+          "audit_sha256": "aa999059e1453264f5969f7f374a7ac74c8bf62fbe9ed32ad8cdb5730e78acec",
+          "owner_pull_request": 1,
+          "proposal_sha256": "aa016c8fe6d272c6a3b18d50d1efa3894e1b102f98050d80649aa6a2e5f6e971"
+        },
+        "nonvacuity": "For each covered dimension, the identity on the tensor product has unit diagonal and coincident diagonal blocks. Its trace-one normalization is the product of the two maximally mixed states, with weight one.",
+        "preparer": "site-publication-8192f929f6d8d66f3740bb6f41f71fdb0891e560",
+        "reviewer": "site-review-0YUb57cVGbFFDbsvNgXA1GqQOTmcRj8W0Jf25vtpggQ",
+        "source_sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34",
+        "target_digest": "ea4b69c52e17feef20e0e263e27cd519a39d1d59eb51c36a4c065913aac24159"
+      },
       "source": {
         "authors": [
           "Roberto Salazar",
@@ -35,7 +59,7 @@
         "revision": "8192f929f6d8d66f3740bb6f41f71fdb0891e560",
         "sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea4b69c52e17feef20e0e263e27cd519a39d1d59eb51c36a4c065913aac24159"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension three is the first quantified dimension. When the two output labels agree, the diagonal-block equality reduces to reflexivity.",
+      "clause": "system-gram",
+      "conclusion": "The matrix conditions select the dephasing superchannels for which passive realization is to be tested.",
+      "definitions": "A Gram matrix is complex positive semidefinite with unit diagonal. Each matrix index pairs an output basis label with an input basis label.",
+      "dependencies": "The Gram form uses Definition One and equation thirteen. Its action on channel Choi matrices is specified by equation nineteen.",
+      "hypotheses": "Besides positivity and the unit diagonal, two diagonal blocks agree in every entry for all choices of their output labels.",
+      "nonvacuity": "The identity Gram matrix has identity diagonal blocks and supplies an admissible Gram matrix in each covered dimension.",
+      "quantifiers": "The universal system dimension precedes the universal Gram matrix. Each index variable in the diagonal-block condition ranges over the same system basis.",
+      "scope_and_credit": "Salazar and Shahbeigi ask the question following Proposition One. The Gram characterization used there is attributed in Section Four to reference twenty-three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal input labels give a reflexive comparison. Equal output labels are handled by the Gram conditions, and different blocks may have different diagonal constants.",
+      "clause": "fixed-block-entries",
+      "conclusion": "This equality enters as a premise of the question about existence of a passive realization.",
+      "definitions": "Fixing the output labels chooses a block. Repeating the input label within an entry selects its internal diagonal.",
+      "dependencies": "Equation thirty obtains a block diagonal entry from the encoded memory marginal. The paragraph on page seven uses the resulting fixed entries as a hypothesis.",
+      "hypotheses": "For each off-diagonal block, two arbitrary positions on its internal diagonal have equal complex entries.",
+      "nonvacuity": "Every off-diagonal block of the identity Gram matrix is zero, so its internal diagonal is constant.",
+      "quantifiers": "All four indices range over the system basis, with the displayed implication conditioned on distinct output indices.",
+      "scope_and_credit": "The paper proves necessity for passive memory and asks whether combining the condition with separability suffices in higher dimensions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-term decomposition is allowed. An empty sum has weight zero and cannot satisfy the unit-weight normalization.",
+      "clause": "separability",
+      "conclusion": "The full equality with a convex sum of product states specifies separability in the output and input partition.",
+      "definitions": "The Gram matrix has trace equal to the square of the system dimension. Dividing by that square makes it a density matrix on the two tensor factors.",
+      "dependencies": "Lemma Three and equation thirty-six illustrate normalization and separability for qubits. Section Five, subsection C explicitly assumes separability in the higher-dimensional question.",
+      "hypotheses": "All weights are nonnegative and sum to one. Each tensor factor has positive semidefinite matrix and trace one through the density subtype.",
+      "nonvacuity": "For the identity Gram matrix, one term using the two maximally mixed states gives the required normalized matrix.",
+      "quantifiers": "The premise asks for a finite index set of terms, a real coefficient for each term, and an output and input density matrix for each term.",
+      "scope_and_credit": "The authors use separability as an additional hypothesis. The separate classical Gram question uses factors with unit diagonal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each memory space may have dimension one, and the three dimensions may differ as allowed by the memory circuit in the paper.",
+      "clause": "memory-spaces",
+      "conclusion": "The existential witnesses specify a circuit that must meet both the passivity condition and the required Choi action.",
+      "definitions": "The encoder maps the joint system and initial memory to the joint system and intermediate memory. The decoder replaces the intermediate memory with the final memory.",
+      "dependencies": "Section Three, equation nine defines the initial, intermediate, and final memory types. The local Kraus channel definition supplies the channel condition.",
+      "hypotheses": "Each memory dimension is positive. The initial state is a density matrix, and both joint operations are completely positive and trace preserving.",
+      "nonvacuity": "One-dimensional memories admit a trace-one state and compatible channels, so the witness spaces contain choices to test against the two equalities.",
+      "quantifiers": "The three positive finite dimensions, initial density matrix, encoder and decoder are chosen after the Gram hypotheses and before quantifying over inserted channels.",
+      "scope_and_credit": "The question on page seven asks for a passive memory as defined in Section Five, subsection B using equation nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rectangular operators allow the memory sizes to change. An empty Kraus family cannot give the input identity on a positive-dimensional space.",
+      "clause": "kraus-channels",
+      "conclusion": "The channel action sums the input matrix conjugated by each Kraus operator and its adjoint, giving a map to the stated output matrix space.",
+      "definitions": "Each Kraus operator is a rectangular complex matrix with rows indexed by outputs and columns indexed by inputs.",
+      "dependencies": "The paper uses finite-dimensional completely positive trace-preserving maps in Sections Two and Three. The local sum is their finite Kraus representation.",
+      "hypotheses": "The sum of adjoint times Kraus operator equals the identity on the input space. This is the trace-preserving condition for a completely positive Kraus map.",
+      "nonvacuity": "An identity Kraus operator gives a valid channel when the input and output dimensions are equal.",
+      "quantifiers": "Each channel carries its own finite Kraus family. The normalization sums over all operators of that family.",
+      "scope_and_credit": "The Kraus description represents the operations used in equation nine and in the universal quantifier over inserted system channels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Diagonal and off-diagonal matrix units are both included. In the covered dimensions the normalization is nonzero.",
+      "clause": "choi-convention",
+      "conclusion": "The matrix entries are normalized by the inverse system dimension and ordered with the output label first.",
+      "definitions": "At row and column pairs, use the matrix unit given by the two input indices and take the entry given by the two output indices.",
+      "dependencies": "Section Two, equation two applies the channel to the first factor of the normalized entangled reference state. Expanding it gives the displayed formula.",
+      "hypotheses": "The system dimension is at least three, so its inverse is defined over the complex numbers in the Choi formula.",
+      "nonvacuity": "The matrix units span the finite system matrices, so the displayed entries encode the entire action of a linear channel.",
+      "quantifiers": "The Choi matrix is specified entry by entry on all output and input index pairs for the channel whose Choi matrix is taken.",
+      "scope_and_credit": "The same Choi convention is used on the two sides of the paper’s equation nineteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The intermediate memory identity leaves both memory indices in place. The final trace sums only over matching final memory indices.",
+      "clause": "channel-realization",
+      "conclusion": "The resulting normalized Choi matrix equals the entrywise product of the given Gram matrix and the normalized Choi matrix of the inserted channel.",
+      "definitions": "Compose tensoring with the initial state, encoding, the system channel tensored with the intermediate memory identity, decoding, and tracing out the final memory.",
+      "dependencies": "Equation nine gives the circuit and equation nineteen gives the Choi identity. The target implements them through its channel action, system-only action, and memory trace.",
+      "hypotheses": "The realization uses the fixed witness state and channels between the joint spaces specified in equation nine.",
+      "nonvacuity": "The universal channel domain includes the identity and the fully dephasing system channels.",
+      "quantifiers": "The equality is required for every completely positive trace-preserving system channel after the realization witnesses have been fixed.",
+      "scope_and_credit": "The paper identifies a dephasing superchannel by its Gram action. The frozen conclusion tests whether the chosen passive circuit gives precisely that action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality covers both distinct and coincident inputs and includes coherent as well as diagonal system states.",
+      "clause": "passivity",
+      "conclusion": "Pairwise equality says that the intermediate memory marginal is independent of the system input, as required for passivity.",
+      "definitions": "The partial trace over the system after encoding leaves a density matrix on the intermediate memory.",
+      "dependencies": "Definition Two and equation twenty-nine require independence of the encoded memory marginal. The local system trace sums over equal system indices.",
+      "hypotheses": "The inputs on the two sides vary over all normalized positive semidefinite system matrices, with the same initial memory on both sides.",
+      "nonvacuity": "Every covered system has multiple distinct input states. In a one-dimensional intermediate memory every normalized memory marginal is the scalar one.",
+      "quantifiers": "The marginal equality holds for every ordered pair of system density matrices using one fixed encoder and initial memory state.",
+      "scope_and_credit": "The independence applies to the encoded memory marginal in the authors’ definition. The target imposes no classical decomposition or incoherence restriction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "aa016c8fe6d272c6a3b18d50d1efa3894e1b102f98050d80649aa6a2e5f6e971",
+  "repository": "lean4human/L4H-20261211-190012-4BD5-PassiveRealizationOfSeparableDephasingSuperchannels",
+  "reviewer_operation": "site-review-0YUb57cVGbFFDbsvNgXA1GqQOTmcRj8W0Jf25vtpggQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement matches the second explicit question in Section Five, subsection C on page seven. The clauses cover the finite system and Gram conditions from equation thirteen, the separate fixed-entry and separability premises, and every witness in the memory realization of equation nine. They also check the normalized Choi convention in equation two, the action in equation nineteen for every system channel, and passivity as defined in Definition Two and equation twenty-nine for every pair of system inputs. The neighboring question about classical simulation has its own statement and its own Lean4Human record. Proposition One settles the lower-dimensional case of qubit channels.",
+  "source_digest": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34",
+  "target_id": "proposition"
+}
