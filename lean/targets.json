@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190012-4BD5-PassiveRealizationOfSeparableDephasingSuperchannels",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $d\\ge 3$, let $C$ be the Gram matrix of a dephasing superchannel on $d$-dimensional quantum channels. Suppose that $C/d^2$ is separable across the output and input factors and that the diagonal entries within each off-diagonal block of $C$ are equal. Must there exist a finite-dimensional passive-memory realization of this superchannel?",
+          "title": "Passive realization of separable dephasing superchannels",
+          "value": "The question asks whether conditions on the Gram matrix alone guarantee a finite memory realization whose memory marginal is independent of the input."
+        },
+        "zh": {
+          "statement": "任取整数 $d\\ge 3$，设 $C$ 为作用于 $d$ 维量子通道的去相位超通道的 Gram 矩阵。假设 $C/d^2$ 在输出与输入因子之间可分离，而且 $C$ 的每个非对角块内部的对角元都相等。该超通道是否必有一个有限维的被动记忆实现？",
+          "title": "可分离去相位超通道的被动记忆实现",
+          "value": "该问题考察仅凭 Gram 矩阵的条件，能否保证存在有限维记忆实现，并使记忆边缘态与输入无关。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Salazar",
+          "Fereshte Shahbeigi"
+        ],
+        "locator": "Section Five, subsection C, printed and PDF page seven, left column. In the first paragraph after the proof of Proposition One, see the sentences from “Furthermore, in the qubit case”.",
+        "path": "README.md",
+        "prior_credit": "Salazar and Shahbeigi derived the necessary condition on the block diagonals and proved its sufficiency for qubit channels in Proposition One. They asked whether that condition together with separability suffices in higher dimensions.",
+        "revision": "8192f929f6d8d66f3740bb6f41f71fdb0891e560",
+        "sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34"
+      },
+      "state": "preparing",
+      "target_digest": "ea4b69c52e17feef20e0e263e27cd519a39d1d59eb51c36a4c065913aac24159"
+    }
+  }
 }
