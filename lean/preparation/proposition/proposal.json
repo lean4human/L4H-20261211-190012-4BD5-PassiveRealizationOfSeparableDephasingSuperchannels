@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All matrices are complex. A density matrix is positive semidefinite with trace one. The Gram matrix $C$ is positive semidefinite with unit diagonal. Its row and column indices are pairs consisting of an output index followed by an input index. All diagonal blocks coincide. For any system indices $i,k,j,l$, the diagonal block condition and the hypothesis on off-diagonal blocks are, respectively,",
+      "id": "system-gram",
+      "lean_fragment": "  ∀ d : ℕ, 3 ≤ d → ∀ C : Mat (Fin d × Fin d) (Fin d × Fin d),\n    C.PosSemidef → (∀ p, C p p = 1) →\n    (∀ i k j l : Fin d, C (i, j) (i, l) = C (k, j) (k, l)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_{(i,j),(i,l)}=C_{(k,j),(k,l)},\\qquad i\\ne k\\ \\Longrightarrow\\ C_{(i,j),(k,j)}=C_{(i,l),(k,l)}.$$",
+      "id": "fixed-block-entries",
+      "lean_fragment": "    (∀ i k j l : Fin d, i ≠ k → C (i, j) (k, j) = C (i, l) (k, l)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Separability of $C/d^2$ means that there are finitely many pairs of output and input density matrices $P_a,Q_a$ with real weights $q_a$ satisfying\n\n$$\\frac{C}{d^2}=\\sum_a q_a P_a\\otimes Q_a,\\qquad q_a\\ge 0,\\qquad \\sum_a q_a=1.$$",
+      "id": "separability",
+      "lean_fragment": "    (∃ (n : ℕ) (q : Fin n → ℝ) (P Q : Fin n → Density (Fin d)),\n      (∀ a, 0 ≤ q a) ∧ (∑ a, q a) = 1 ∧\n        (((d : ℝ) ^ 2)⁻¹ • C) =\n          ∑ a, q a • Matrix.kronecker (P a).1 (Q a).1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S$ for the $d$-dimensional system. A realization can choose any positive finite dimensions for the initial memory $M_{\\mathrm{in}}$, the intermediate memory $M$, and the final memory $M_{\\mathrm{out}}$. It uses a density matrix $\\tau$ on $M_{\\mathrm{in}}$, an encoding channel $N_{\\mathrm{en}}$ from $S\\otimes M_{\\mathrm{in}}$ to $S\\otimes M$, and a decoding channel $N_{\\mathrm{de}}$ from $S\\otimes M$ to $S\\otimes M_{\\mathrm{out}}$. Channels are completely positive and trace preserving. Equivalently, they have a finite Kraus family $(K_a)_a$ with $\\sum_a K_a^\\dagger K_a=I$ on the input space.",
+      "id": "memory-spaces",
+      "lean_fragment": "    ∃ (rIn r rOut : ℕ), 0 < rIn ∧ 0 < r ∧ 0 < rOut ∧\n      ∃ (τ : Density (Fin rIn))\n        (encode : KrausChannel (Fin d × Fin rIn) (Fin d × Fin r))\n        (decode : KrausChannel (Fin d × Fin r) (Fin d × Fin rOut)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $S$ for the $d$-dimensional system. A realization can choose any positive finite dimensions for the initial memory $M_{\\mathrm{in}}$, the intermediate memory $M$, and the final memory $M_{\\mathrm{out}}$. It uses a density matrix $\\tau$ on $M_{\\mathrm{in}}$, an encoding channel $N_{\\mathrm{en}}$ from $S\\otimes M_{\\mathrm{in}}$ to $S\\otimes M$, and a decoding channel $N_{\\mathrm{de}}$ from $S\\otimes M$ to $S\\otimes M_{\\mathrm{out}}$. Channels are completely positive and trace preserving. Equivalently, they have a finite Kraus family $(K_a)_a$ with $\\sum_a K_a^\\dagger K_a=I$ on the input space.",
+      "id": "kraus-channels",
+      "lean_fragment": "  let KrausChannel (ι κ : Type) [Fintype κ] [DecidableEq ι] :=\n    Σ n : ℕ, {K : Fin n → Mat κ ι // (∑ a, (K a).conjTranspose * K a) = 1}\n  let act {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]\n      (E : KrausChannel ι κ) (X : Mat ι ι) : Mat κ κ :=\n    ∑ a : Fin E.1, E.2.1 a * X * (E.2.1 a).conjTranspose",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\odot$ is the entrywise product. In the preferred basis, the normalized Choi matrix is\n\n$$J(E)_{(i,j),(k,l)}=d^{-1}[E(|j\\rangle\\langle l|)]_{ik}.$$",
+      "id": "choi-convention",
+      "lean_fragment": "  let choi (d : ℕ) (F : Mat (Fin d) (Fin d) → Mat (Fin d) (Fin d)) :\n      Mat (Fin d × Fin d) (Fin d × Fin d) :=\n    fun (i, j) (k, l) => (d : ℂ)⁻¹ * F (Matrix.single j l 1) i k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every system channel $E$, the resulting map and the required Schur product identity are\n\n$$\\Xi[E](X)=\\operatorname{Tr}_{M_{\\mathrm{out}}}\\!\\left[N_{\\mathrm{de}}\\!\\left((E\\otimes\\mathrm{id}_M)\\!\\left(N_{\\mathrm{en}}(X\\otimes\\tau)\\right)\\right)\\right],\\qquad J(\\Xi[E])=C\\odot J(E).$$",
+      "id": "channel-realization",
+      "lean_fragment": "        (∀ E : KrausChannel (Fin d) (Fin d),\n          choi d (fun X => traceMemory (act decode (onSystem E\n            (act encode (Matrix.kronecker X τ.1))))) =\n              Matrix.hadamard C (choi d (act E)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Passivity requires the intermediate memory marginal to be independent of the system input. For every pair of system density matrices $\\rho,\\sigma$,\n\n$$\\operatorname{Tr}_S N_{\\mathrm{en}}(\\rho\\otimes\\tau)=\\operatorname{Tr}_S N_{\\mathrm{en}}(\\sigma\\otimes\\tau).$$",
+      "id": "passivity",
+      "lean_fragment": "        (∀ ρ σ : Density (Fin d),\n          traceSystem (act encode (Matrix.kronecker ρ.1 τ.1)) =\n            traceSystem (act encode (Matrix.kronecker σ.1 τ.1))) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8192f929f6d8d66f3740bb6f41f71fdb0891e560",
+  "reading": {
+    "en": {
+      "contribution": "The formal question tests in every system dimension starting at three whether separability and constant diagonals within individual off-diagonal blocks ensure a passive realization. One choice of memory and channels must work for every inserted system channel.",
+      "credit": "Roberto Salazar and Fereshte Shahbeigi posed the higher-dimensional question in the first arXiv version. They derived the necessary block condition and proved the qubit case in Proposition One.",
+      "motivation": "Can the Gram matrix of a dephasing superchannel tell us when finite memory suffices without the memory marginal learning anything about the input?",
+      "statement": "For every integer $d\\ge 3$, let $C$ be the Gram matrix of a dephasing superchannel on $d$-dimensional quantum channels. Suppose that $C/d^2$ is separable across the output and input factors and that the diagonal entries within each off-diagonal block of $C$ are equal. Must there exist a finite-dimensional passive-memory realization of this superchannel?",
+      "title": "Passive realization of separable dephasing superchannels"
+    },
+    "zh": {
+      "contribution": "形式命题考察所有至少三维的系统中，可分离性与每个非对角块内部对角元恒定是否足以保证存在被动实现。同一组选定的记忆与通道必须适用于每个插入的系统通道。",
+      "credit": "Roberto Salazar 与 Fereshte Shahbeigi 在 arXiv 第一版提出这一高维问题，推导了块内对角元恒定的必要条件，并在命题一证明了量子比特情形。",
+      "motivation": "去相位超通道的 Gram 矩阵能否判定有限维记忆是否足以实现该超通道，同时使记忆边缘态与系统输入无关？",
+      "statement": "任取整数 $d\\ge 3$，设 $C$ 为作用于 $d$ 维量子通道的去相位超通道的 Gram 矩阵。假设 $C/d^2$ 在输出与输入因子之间可分离，而且 $C$ 的每个非对角块内部的对角元都相等。该超通道是否必有一个有限维的被动记忆实现？",
+      "title": "可分离去相位超通道的被动记忆实现"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190012-4BD5-PassiveRealizationOfSeparableDephasingSuperchannels",
+  "review_scope": {
+    "boundary_cases": "The first covered system dimension is three. Block equality allows repeated input indices, and the off-diagonal condition treats each ordered pair of distinct output indices independently. Memory dimension one is allowed.",
+    "correspondence": {
+      "conclusion": "There exist three positive finite memory dimensions, an initial density matrix, and two channels. The encoded memory marginal agrees for every pair of input states, and the same circuit realizes the Choi action for every system channel.",
+      "correspondence": "The target ranges over finite system indices in output-first order. Its local definitions implement the two partial traces, tensoring with the memory identity, and the normalized Choi map used in the paper.",
+      "definitions": "Section Two fixes the normalized Choi matrix. Sections Three and Four specify the memory circuit and Gram action. Definition Two describes an input-independent memory marginal after encoding.",
+      "hypotheses": "Start with a positive semidefinite complex Gram matrix with unit diagonal and coincident diagonal blocks. Require separability of its trace-one normalization and equality within the diagonal of each off-diagonal block.",
+      "reviewer": "site-review-0YUb57cVGbFFDbsvNgXA1GqQOTmcRj8W0Jf25vtpggQ",
+      "scope": "The two-dimensional result motivates the lower bound of three. The adjacent question on classical simulation starts with a passive realization and asks for a classical Gram decomposition.",
+      "source_statement": "The first paragraph after Proposition One in Section Five, subsection C, page seven asks whether separability combined with fixed entries implies a passive memory in higher dimensions."
+    },
+    "dependencies": "The target imports Mathlib. Its matrix predicates and operations give finite-dimensional versions of the source definitions. Proposition One is a qubit result and supplies the context for the higher-dimensional question.",
+    "domains": "The system and all three memory spaces have finite positive dimensions. Operators are complex matrices, density matrices are normalized, and the coefficients in the finite separable expansion are real.",
+    "nonvacuity": "For each covered dimension, the identity on the tensor product has unit diagonal and coincident diagonal blocks. Its trace-one normalization is the product of the two maximally mixed states, with weight one.",
+    "preparer": "site-publication-8192f929f6d8d66f3740bb6f41f71fdb0891e560",
+    "reviewer": "site-review-0YUb57cVGbFFDbsvNgXA1GqQOTmcRj8W0Jf25vtpggQ",
+    "source_sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34",
+    "target_digest": "ea4b69c52e17feef20e0e263e27cd519a39d1d59eb51c36a4c065913aac24159"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Salazar",
+      "Fereshte Shahbeigi"
+    ],
+    "locator": "Section Five, subsection C, printed and PDF page seven, left column. In the first paragraph after the proof of Proposition One, see the sentences from “Furthermore, in the qubit case”.",
+    "path": "README.md",
+    "prior_credit": "Salazar and Shahbeigi derived the necessary condition on the block diagonals and proved its sufficiency for qubit channels in Proposition One. They asked whether that condition together with separability suffices in higher dimensions.",
+    "revision": "8192f929f6d8d66f3740bb6f41f71fdb0891e560",
+    "sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34"
+  },
+  "source_digest": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34",
+  "sources": {
+    "README.md": {
+      "sha256": "7d1fdf9df1575733bc0b1cd027ad2a5a371d6ed96cca1ff56fe1e78482d29b34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder Kronecker MatrixOrder\n\ndef wishpool_target_prop : Prop :=\n  let Mat (ι κ : Type) := Matrix ι κ ℂ\n  let Density (ι : Type) [Fintype ι] :=\n    {ρ : Mat ι ι // ρ.PosSemidef ∧ Matrix.trace ρ = 1}\n  let KrausChannel (ι κ : Type) [Fintype κ] [DecidableEq ι] :=\n    Σ n : ℕ, {K : Fin n → Mat κ ι // (∑ a, (K a).conjTranspose * K a) = 1}\n  let act {ι κ : Type} [Fintype ι] [Fintype κ] [DecidableEq ι]\n      (E : KrausChannel ι κ) (X : Mat ι ι) : Mat κ κ :=\n    ∑ a : Fin E.1, E.2.1 a * X * (E.2.1 a).conjTranspose\n  let onSystem {d r : ℕ} (E : KrausChannel (Fin d) (Fin d))\n      (X : Mat (Fin d × Fin r) (Fin d × Fin r)) : Mat (Fin d × Fin r) (Fin d × Fin r) :=\n    fun (i, a) (k, b) => act E (fun j l => X (j, a) (l, b)) i k\n  let traceSystem {d r : ℕ}\n      (X : Mat (Fin d × Fin r) (Fin d × Fin r)) : Mat (Fin r) (Fin r) :=\n    fun a b => ∑ i : Fin d, X (i, a) (i, b)\n  let traceMemory {d r : ℕ}\n      (X : Mat (Fin d × Fin r) (Fin d × Fin r)) : Mat (Fin d) (Fin d) :=\n    fun i k => ∑ a : Fin r, X (i, a) (k, a)\n  let choi (d : ℕ) (F : Mat (Fin d) (Fin d) → Mat (Fin d) (Fin d)) :\n      Mat (Fin d × Fin d) (Fin d × Fin d) :=\n    fun (i, j) (k, l) => (d : ℂ)⁻¹ * F (Matrix.single j l 1) i k\n  ∀ d : ℕ, 3 ≤ d → ∀ C : Mat (Fin d × Fin d) (Fin d × Fin d),\n    C.PosSemidef → (∀ p, C p p = 1) →\n    (∀ i k j l : Fin d, C (i, j) (i, l) = C (k, j) (k, l)) →\n    (∀ i k j l : Fin d, i ≠ k → C (i, j) (k, j) = C (i, l) (k, l)) →\n    (∃ (n : ℕ) (q : Fin n → ℝ) (P Q : Fin n → Density (Fin d)),\n      (∀ a, 0 ≤ q a) ∧ (∑ a, q a) = 1 ∧\n        (((d : ℝ) ^ 2)⁻¹ • C) =\n          ∑ a, q a • Matrix.kronecker (P a).1 (Q a).1) →\n    ∃ (rIn r rOut : ℕ), 0 < rIn ∧ 0 < r ∧ 0 < rOut ∧\n      ∃ (τ : Density (Fin rIn))\n        (encode : KrausChannel (Fin d × Fin rIn) (Fin d × Fin r))\n        (decode : KrausChannel (Fin d × Fin r) (Fin d × Fin rOut)),\n        (∀ ρ σ : Density (Fin d),\n          traceSystem (act encode (Matrix.kronecker ρ.1 τ.1)) =\n            traceSystem (act encode (Matrix.kronecker σ.1 τ.1))) ∧\n        (∀ E : KrausChannel (Fin d) (Fin d),\n          choi d (fun X => traceMemory (act decode (onSystem E\n            (act encode (Matrix.kronecker X τ.1))))) =\n              Matrix.hadamard C (choi d (act E)))\n",
+    "state": "preparing",
+    "target_digest": "ea4b69c52e17feef20e0e263e27cd519a39d1d59eb51c36a4c065913aac24159"
+  },
+  "target_id": "proposition"
+}
