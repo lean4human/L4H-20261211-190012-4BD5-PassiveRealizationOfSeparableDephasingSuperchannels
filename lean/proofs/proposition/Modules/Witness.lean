@@ -139,11 +139,5 @@ theorem C_signs :
   norm_num [C,P,Q,localState,pairVec,x,y,sign,flipSign,Matrix.kronecker_apply,
     Matrix.smul_apply,Matrix.sum_apply,Matrix.vecMulVec_apply,Fin.sum_univ_succ,Complex.real_smul]
 
-#print axioms C_psd
-#print axioms C_separable
-#print axioms C_flat_diag
-#print axioms C_row_condition
-#print axioms C_col_condition
-#print axioms C_signs
 
 end Passive4

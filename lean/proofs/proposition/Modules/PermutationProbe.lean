@@ -76,6 +76,5 @@ theorem probe_trace_entry
   rw [encoded_single_block A v hv, permuted_single_block] at he'
   exact (decoder_entry B (v (π i)) (v (π k)) i k i k).symm.trans he'
 
-#print axioms probe_trace_entry
 
 end Passive4

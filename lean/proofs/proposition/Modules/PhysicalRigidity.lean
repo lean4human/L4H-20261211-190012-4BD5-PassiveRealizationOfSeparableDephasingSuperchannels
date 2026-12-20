@@ -38,6 +38,5 @@ theorem controlled_of_physical {d rIn r rOut : ℕ}
     simp only [effectiveDecode_act, effectiveEncode_act]
     exact himpl E
 
-#print axioms controlled_of_physical
 
 end Passive4

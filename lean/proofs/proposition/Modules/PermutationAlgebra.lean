@@ -57,8 +57,5 @@ theorem decoder_entry
       intro c _
       simp [blockRow, Matrix.conjTranspose_apply]
 
-#print axioms permProbe_tp
-#print axioms permProbe_conjugation
-#print axioms decoder_entry
 
 end Passive4

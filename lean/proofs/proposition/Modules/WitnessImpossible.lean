@@ -36,6 +36,5 @@ theorem witness_impossible
       Matrix.trace ((blockRow B 0 0 * v 2) * (blockRow B 1 1 * v 3)ᴴ) = C (0,2) (1,3)).trans h01
   · simpa using (probe_trace_entry (by decide) A B v hv C himpl (Equiv.refl _) 2 3).trans h11
 
-#print axioms witness_impossible
 
 end Passive4

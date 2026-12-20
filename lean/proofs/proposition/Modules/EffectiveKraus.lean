@@ -164,9 +164,5 @@ theorem effectiveDecode_tp {d r rOut : ℕ}
   rw [Fintype.sum_prod_type] at h
   exact h
 
-#print axioms effectiveEncode_act
-#print axioms effectiveDecode_act
-#print axioms effectiveEncode_tp
-#print axioms effectiveDecode_tp
 
 end Passive4

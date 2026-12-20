@@ -84,7 +84,5 @@ theorem controlled_obstruction
   · rw [Matrix.mul_assoc,e01,← Matrix.mul_assoc,hiso]
   · rw [Matrix.mul_assoc,e11,Matrix.mul_neg,← Matrix.mul_assoc,hiso]
 
-#print axioms mul_eq_zero_of_common_covariance
-#print axioms controlled_obstruction
 
 end Passive4

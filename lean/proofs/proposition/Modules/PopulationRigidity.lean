@@ -264,8 +264,5 @@ theorem controlled_of_effective
   have he := hpass (basisDensity j) (basisDensity l)
   rwa [traceSystem_basis_of_control A henc, traceSystem_basis_of_control A henc] at he
 
-#print axioms population_formula
-#print axioms off_label_of_populations
-#print axioms controlled_of_effective
 
 end Passive4
